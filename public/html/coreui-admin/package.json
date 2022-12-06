@@ -23,14 +23,14 @@
   },
   "license": "MIT",
   "author": {
-    "name": "Łukasz Holeczek",
+    "name": "\u0141ukasz Holeczek",
     "url": "http://holeczek.pl",
     "github": "https://github.com/mrholek",
     "twitter": "https://twitter.com/lukaszholeczek"
   },
   "contributors": [
     {
-      "name": "Andrzej Kopański",
+      "name": "Andrzej Kopa\u0144ski",
       "url": "https://github.com/xidedix"
     }
   ],
@@ -40,10 +40,10 @@
     "url": "git+https://github.com/coreui/coreui-free-bootstrap-admin-template.git"
   },
   "scripts": {
-    "build": "npm-run-all build-clean build-copy build-vendors",
-    "build-clean": "rimraf dist",
-    "build-copy": "copyfiles -a -e \"src/scss/**/*\" -u 1 \"src/**/*\" dist/",
-    "build-vendors": "node build/vendors.js",
+    "build": "node init && npm-run-all build-clean build-copy build-vendors",
+    "build-clean": "node init && rimraf dist",
+    "build-copy": "node init && copyfiles -a -e \"src/scss/**/*\" -u 1 \"src/**/*\" dist/",
+    "build-vendors": "node init && node build/vendors.js",
     "css": "npm-run-all --parallel css-compile* --sequential css-prefix css-minify*",
     "css-compile": "node-sass --output-style expanded --source-map true --source-map-contents true --precision 6 src/scss/style.scss src/css/style.css",
     "css-compile-vendors": "node build/vendors-sass.js",
